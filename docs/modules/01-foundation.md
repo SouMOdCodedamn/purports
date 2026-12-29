@@ -1,6 +1,6 @@
 # Module 1 — Foundation
 
-Status: built and tested on 29 Dec 2026 (50 database tests, 14 API tests).
+Status: built and tested on 29 Dec 2026 (50 database tests, 14 API tests). **Superseded by [module 2](02-firebase-foundation.md)**: the backend moved to Firebase (ADR-0006). The files below are in the history of the `module-1-foundation` branch; the ideas about row level security, ownership and testing refusals still apply.
 
 This module gives the rest of the project something safe to stand on: the database tables for release 1, the security rules that guard them, an API that can recognise a signed-in user, and CI that checks all of it on every pull request. There is no screen yet. That's deliberate: every later module depends on these rules being right.
 
