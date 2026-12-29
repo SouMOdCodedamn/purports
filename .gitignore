@@ -1,0 +1,46 @@
+# Secrets: never commit these. Copy .env.example instead.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Book text and source files stay out of this public repository (ADR-0005).
+content/raw/
+content/imports/
+*.epub
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Supabase CLI
+supabase/.branches/
+supabase/.temp/
+
+# Flutter and Dart (apps/mobile, later modules)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Node and Next.js (apps/web, later modules)
+node_modules/
+.next/
+out/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
