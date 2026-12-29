@@ -1,0 +1,352 @@
+{
+  "_comment": "Titles and codes only. Book text never goes in this public repository (ADR-0005). Authors marked 'To be confirmed' need checking on each title page.",
+  "shelves": [
+    {
+      "id": "start-here",
+      "title": "Start here",
+      "order": 1
+    },
+    {
+      "id": "questions-and-science",
+      "title": "Questions and science",
+      "order": 2
+    },
+    {
+      "id": "gita-and-practice",
+      "title": "Gītā and practice",
+      "order": 3
+    },
+    {
+      "id": "from-the-bhagavatam",
+      "title": "From the Bhāgavatam",
+      "order": 4
+    },
+    {
+      "id": "songs-and-prayers",
+      "title": "Songs and prayers",
+      "order": 5
+    },
+    {
+      "id": "deep-study",
+      "title": "Deep study",
+      "order": 6
+    }
+  ],
+  "books": [
+    {
+      "code": "poy",
+      "title": "The Perfection of Yoga",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 1,
+      "wave": 1
+    },
+    {
+      "code": "bbd",
+      "title": "Beyond Birth and Death",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 2,
+      "wave": 1
+    },
+    {
+      "code": "owk",
+      "title": "On the Way to Kṛṣṇa",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 3,
+      "wave": 1
+    },
+    {
+      "code": "ekc",
+      "title": "Elevation to Kṛṣṇa Consciousness",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 4,
+      "wave": 1
+    },
+    {
+      "code": "rv",
+      "title": "Rāja-vidyā: The King of Knowledge",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 5,
+      "wave": 1
+    },
+    {
+      "code": "ej",
+      "title": "Easy Journey to Other Planets",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 6,
+      "wave": 1
+    },
+    {
+      "code": "tys",
+      "title": "The Topmost Yoga System",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 7,
+      "wave": 1
+    },
+    {
+      "code": "krp",
+      "title": "Kṛṣṇa, the Reservoir of Pleasure",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 8,
+      "wave": 1
+    },
+    {
+      "code": "mg",
+      "title": "Kṛṣṇa Consciousness: The Matchless Gift",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 9,
+      "wave": 4
+    },
+    {
+      "code": "chk",
+      "title": "On Chanting the Hare Kṛṣṇa Mantra",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 10,
+      "wave": 4
+    },
+    {
+      "code": "kcm",
+      "title": "The Krishna Consciousness Movement Is Authorized",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 11,
+      "wave": 4
+    },
+    {
+      "code": "te",
+      "title": "Two Essays",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "start-here",
+      "shelfOrder": 12,
+      "wave": 4
+    },
+    {
+      "code": "ssr",
+      "title": "The Science of Self-Realization",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "questions-and-science",
+      "shelfOrder": 1,
+      "wave": 1
+    },
+    {
+      "code": "pqpa",
+      "title": "Perfect Questions, Perfect Answers",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "questions-and-science",
+      "shelfOrder": 2,
+      "wave": 1
+    },
+    {
+      "code": "lcfl",
+      "title": "Life Comes from Life",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "questions-and-science",
+      "shelfOrder": 3,
+      "wave": 1
+    },
+    {
+      "code": "ds",
+      "title": "Dialectic Spiritualism",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "questions-and-science",
+      "shelfOrder": 4,
+      "wave": 4
+    },
+    {
+      "code": "sbk",
+      "title": "The Scientific Basis of Kṛṣṇa Consciousness",
+      "author": "To be confirmed",
+      "kind": "prose",
+      "shelf": "questions-and-science",
+      "shelfOrder": 5,
+      "wave": 4
+    },
+    {
+      "code": "bg",
+      "title": "Bhagavad-gītā As It Is",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "verse",
+      "shelf": "gita-and-practice",
+      "shelfOrder": 1,
+      "wave": 1
+    },
+    {
+      "code": "iso",
+      "title": "Śrī Īśopaniṣad",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "verse",
+      "shelf": "gita-and-practice",
+      "shelfOrder": 2,
+      "wave": 1
+    },
+    {
+      "code": "noi",
+      "title": "The Nectar of Instruction",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "verse",
+      "shelf": "gita-and-practice",
+      "shelfOrder": 3,
+      "wave": 1
+    },
+    {
+      "code": "nod",
+      "title": "The Nectar of Devotion",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "gita-and-practice",
+      "shelfOrder": 4,
+      "wave": 2
+    },
+    {
+      "code": "pop",
+      "title": "The Path of Perfection",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "gita-and-practice",
+      "shelfOrder": 5,
+      "wave": 2
+    },
+    {
+      "code": "tlc",
+      "title": "Teachings of Lord Caitanya",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "gita-and-practice",
+      "shelfOrder": 6,
+      "wave": 2
+    },
+    {
+      "code": "kb",
+      "title": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "from-the-bhagavatam",
+      "shelfOrder": 1,
+      "wave": 2
+    },
+    {
+      "code": "tqk",
+      "title": "Teachings of Queen Kuntī",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "from-the-bhagavatam",
+      "shelfOrder": 2,
+      "wave": 2
+    },
+    {
+      "code": "lob",
+      "title": "Light of the Bhāgavata",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "from-the-bhagavatam",
+      "shelfOrder": 3,
+      "wave": 2
+    },
+    {
+      "code": "tlk",
+      "title": "Teachings of Lord Kapila",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "from-the-bhagavatam",
+      "shelfOrder": 4,
+      "wave": 4
+    },
+    {
+      "code": "tpm",
+      "title": "Transcendental Teachings of Prahlāda Mahārāja",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "prose",
+      "shelf": "from-the-bhagavatam",
+      "shelfOrder": 5,
+      "wave": 4
+    },
+    {
+      "code": "bs",
+      "title": "Śrī Brahma-saṁhitā",
+      "author": "To be confirmed",
+      "kind": "song",
+      "shelf": "songs-and-prayers",
+      "shelfOrder": 1,
+      "wave": 4
+    },
+    {
+      "code": "mms",
+      "title": "Mukunda-mālā-stotra",
+      "author": "To be confirmed",
+      "kind": "song",
+      "shelf": "songs-and-prayers",
+      "shelfOrder": 2,
+      "wave": 4
+    },
+    {
+      "code": "nbs",
+      "title": "Nārada-bhakti-sūtra",
+      "author": "To be confirmed",
+      "kind": "song",
+      "shelf": "songs-and-prayers",
+      "shelfOrder": 3,
+      "wave": 4
+    },
+    {
+      "code": "sva",
+      "title": "Songs of the Vaiṣṇava Ācāryas",
+      "author": "To be confirmed",
+      "kind": "song",
+      "shelf": "songs-and-prayers",
+      "shelfOrder": 4,
+      "wave": 4
+    },
+    {
+      "code": "sb",
+      "title": "Śrīmad-Bhāgavatam, Cantos 1–10 (Canto 10 as far as completed)",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "verse",
+      "shelf": "deep-study",
+      "shelfOrder": 1,
+      "wave": 2
+    },
+    {
+      "code": "sbc",
+      "title": "Śrīmad-Bhāgavatam, Canto 10.14 through Canto 12: Prabhupāda's teachings",
+      "author": "Compiled from the teachings of A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "compilation",
+      "shelf": "deep-study",
+      "shelfOrder": 2,
+      "wave": 2
+    },
+    {
+      "code": "cc",
+      "title": "Śrī Caitanya-caritāmṛta (Ādi, Madhya, Antya)",
+      "author": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "kind": "verse",
+      "shelf": "deep-study",
+      "shelfOrder": 3,
+      "wave": 2
+    }
+  ]
+}

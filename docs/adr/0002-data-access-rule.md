@@ -1,6 +1,6 @@
 # 0002. Who writes what: phones, the API and the import worker
 
-- Status: Accepted
+- Status: Superseded by [0006](0006-firebase-replaces-supabase.md). The rule itself carries over with Firebase names.
 - Date: 2026-12-29
 - From: Plans/Architecture review and release plan.md, decision D2
 

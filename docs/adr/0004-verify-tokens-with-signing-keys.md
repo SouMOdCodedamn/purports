@@ -1,6 +1,6 @@
 # 0004. Check sign-in tokens with Supabase's public signing keys
 
-- Status: Accepted
+- Status: Superseded by [0006](0006-firebase-replaces-supabase.md). The API now checks Firebase ID tokens.
 - Date: 2026-12-29
 
 ## Problem

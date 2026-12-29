@@ -1,6 +1,6 @@
 # 0003. Books stored as passages and blocks with permanent references
 
-- Status: Accepted
+- Status: Accepted. Storage moved from Postgres tables to Firestore documents in [0007](0007-firestore-data-layout.md); the model is unchanged.
 - Date: 2026-12-29
 - From: Plans/Architecture review and release plan.md D3; Plans/Book list and content import plan.md §7
 

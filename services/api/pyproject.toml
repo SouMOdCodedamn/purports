@@ -1,19 +1,21 @@
 [project]
 name = "purports-api"
-version = "0.1.0"
-description = "Purports API: privileged and heavy work that should not run on phones (ADR-0002)."
+version = "0.2.0"
+description = "Purports API: privileged and heavy work that should not run on phones (ADR-0006)."
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
   "pydantic-settings>=2.4",
   "pyjwt[crypto]>=2.10",
+  "httpx>=0.27",
+  "firebase-admin>=7.8,<8",
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
-  "httpx>=0.27",
+  "pip-audit>=2.10",
   "ruff>=0.6",
   "mypy>=1.11",
 ]
@@ -39,6 +41,11 @@ select = ["E", "F", "I", "B", "UP", "S", "N", "SIM"]
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
+
+# The Firebase Admin SDK ships no type information; its values are treated as Any.
+[[tool.mypy.overrides]]
+module = ["firebase_admin", "firebase_admin.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

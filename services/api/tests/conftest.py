@@ -1,4 +1,4 @@
-"""Test set-up: a fake Supabase project with its own signing key, so tests need no network."""
+"""Test set-up: a fake Firebase project with its own signing key, so tests need no network."""
 
 import os
 import time
@@ -7,68 +7,90 @@ from typing import Any
 
 import jwt
 import pytest
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicKey
 from fastapi.testclient import TestClient
 
-os.environ.setdefault("PURPORTS_SUPABASE_URL", "https://test-project.supabase.co")
+PROJECT_ID = "demo-purports"
+os.environ.setdefault("PURPORTS_FIREBASE_PROJECT_ID", PROJECT_ID)
 
 from app.auth import TokenVerifier, get_token_verifier  # noqa: E402  (needs the env var above)
 from app.main import create_app  # noqa: E402
+from app.routes.me import get_account_eraser  # noqa: E402
 
-ISSUER = "https://test-project.supabase.co/auth/v1"
+ISSUER = f"https://securetoken.google.com/{PROJECT_ID}"
 KEY_ID = "test-key-1"
-USER_ID = "11111111-1111-1111-1111-111111111111"
+USER_ID = "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9v"  # shaped like a Firebase uid (28 characters)
 
 
 class StaticKeys:
-    """Plays the part of Supabase's public key list (JWKS) with one known key."""
+    """Plays the part of Google's published certificates, with one known key."""
 
-    def __init__(self, public_jwk: dict[str, Any]) -> None:
-        self._jwk = public_jwk
+    def __init__(self, keys: dict[str, RSAPublicKey]) -> None:
+        self._keys = keys
 
-    def get_signing_key_from_jwt(self, token: str) -> jwt.PyJWK:
-        if jwt.get_unverified_header(token).get("kid") != self._jwk["kid"]:
-            raise jwt.PyJWKClientError("Unable to find a signing key that matches the token")
-        return jwt.PyJWK(self._jwk)
+    def key_for(self, key_id: str) -> RSAPublicKey | None:
+        return self._keys.get(key_id)
+
+
+class RecordingEraser:
+    """Stands in for FirebaseAccountEraser: remembers who was erased, or fails on request."""
+
+    def __init__(self) -> None:
+        self.erased: list[str] = []
+        self.fail = False
+
+    def erase(self, user_id: str) -> None:
+        if self.fail:
+            raise RuntimeError("Firestore is unavailable")
+        self.erased.append(user_id)
 
 
 @pytest.fixture(scope="session")
-def private_key() -> ec.EllipticCurvePrivateKey:
-    return ec.generate_private_key(ec.SECP256R1())
+def private_key() -> RSAPrivateKey:
+    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
 
 @pytest.fixture(scope="session")
-def verifier(private_key: ec.EllipticCurvePrivateKey) -> TokenVerifier:
-    jwk = jwt.algorithms.ECAlgorithm.to_jwk(private_key.public_key(), as_dict=True)
-    jwk.update({"kid": KEY_ID, "alg": "ES256", "use": "sig"})
-    return TokenVerifier(issuer=ISSUER, audience="authenticated", keys=StaticKeys(jwk))
+def verifier(private_key: RSAPrivateKey) -> TokenVerifier:
+    return TokenVerifier(project_id=PROJECT_ID, keys=StaticKeys({KEY_ID: private_key.public_key()}))
 
 
 @pytest.fixture
-def make_token(private_key: ec.EllipticCurvePrivateKey) -> Callable[..., str]:
-    """Builds a token like Supabase's. Override any claim, or the key id."""
+def make_token(private_key: RSAPrivateKey) -> Callable[..., str]:
+    """Builds a token shaped like a Firebase ID token. Override any claim, or the key id."""
 
-    def _make(kid: str = KEY_ID, **overrides: Any) -> str:
+    def _make(kid: str | None = KEY_ID, **overrides: Any) -> str:
         now = int(time.time())
         claims: dict[str, Any] = {
             "iss": ISSUER,
-            "aud": "authenticated",
+            "aud": PROJECT_ID,
             "sub": USER_ID,
-            "role": "authenticated",
-            "email": "reader@example.test",
+            "user_id": USER_ID,
+            "auth_time": now,
             "iat": now,
             "exp": now + 3600,
+            "email": "reader@example.test",
+            "email_verified": True,
+            "firebase": {"sign_in_provider": "google.com", "identities": {}},
         }
         claims.update(overrides)
         claims = {k: v for k, v in claims.items() if v is not None}
-        return jwt.encode(claims, private_key, algorithm="ES256", headers={"kid": kid})
+        headers = {"kid": kid} if kid is not None else {}
+        return jwt.encode(claims, private_key, algorithm="RS256", headers=headers)
 
     return _make
 
 
 @pytest.fixture
-def client(verifier: TokenVerifier) -> Iterator[TestClient]:
+def eraser() -> RecordingEraser:
+    return RecordingEraser()
+
+
+@pytest.fixture
+def client(verifier: TokenVerifier, eraser: RecordingEraser) -> Iterator[TestClient]:
     app = create_app()
     app.dependency_overrides[get_token_verifier] = lambda: verifier
+    app.dependency_overrides[get_account_eraser] = lambda: eraser
     with TestClient(app) as test_client:
         yield test_client

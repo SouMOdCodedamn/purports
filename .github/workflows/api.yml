@@ -6,7 +6,7 @@ on:
       - "services/api/**"
       - ".github/workflows/api.yml"
   push:
-    branches: [main]
+    branches: [main, "module-*"]
     paths:
       - "services/api/**"
       - ".github/workflows/api.yml"
@@ -44,3 +44,6 @@ jobs:
 
       - name: Tests
         run: pytest
+
+      - name: Known vulnerabilities in dependencies
+        run: pip-audit --skip-editable

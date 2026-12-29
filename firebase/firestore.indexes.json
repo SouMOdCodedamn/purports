@@ -1,0 +1,20 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "passages",
+      "fieldPath": "blocks",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "highlights",
+      "fieldPath": "quote",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "notes",
+      "fieldPath": "body",
+      "indexes": []
+    }
+  ]
+}

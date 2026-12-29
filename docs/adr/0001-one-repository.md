@@ -1,6 +1,6 @@
 # 0001. One repository for the app, website, API and database
 
-- Status: Accepted
+- Status: Accepted. The `supabase/` folder became `firebase/` ([0006](0006-firebase-replaces-supabase.md)).
 - Date: 2026-12-29
 
 ## Problem

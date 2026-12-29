@@ -5,6 +5,8 @@
 *.pem
 *.key
 service-account*.json
+*-firebase-adminsdk-*.json
+google-services.json.local
 
 # Book text and source files stay out of this public repository (ADR-0005).
 content/raw/
@@ -23,9 +25,11 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Supabase CLI
-supabase/.branches/
-supabase/.temp/
+# Firebase CLI and emulators
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
 
 # Flutter and Dart (apps/mobile, later modules)
 .dart_tool/

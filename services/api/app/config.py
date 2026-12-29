@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import AnyHttpUrl, Field
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,26 +12,24 @@ class Settings(BaseSettings):
 
     environment: Literal["development", "staging", "production"] = "development"
 
-    # Your Supabase project address, for example https://abcdefgh.supabase.co
-    supabase_url: AnyHttpUrl
+    # Your Firebase project id, from the Firebase console (Project settings). It is not a secret:
+    # it appears in the app and in every sign-in token. Google's project id rules: 6 to 30
+    # lowercase letters, digits and hyphens, starting with a letter, not ending with a hyphen.
+    firebase_project_id: str = Field(pattern=r"^[a-z][a-z0-9-]{4,28}[a-z0-9]$")
 
-    # Supabase puts "authenticated" in the aud claim of every signed-in user's token.
-    jwt_audience: str = "authenticated"
-
-    # How long to keep Supabase's public signing keys before fetching them again.
-    # Supabase caches them for 10 minutes and asks apps not to cache for longer (ADR-0004).
-    jwks_cache_seconds: int = Field(default=300, ge=30, le=600)
+    # Dangerous actions (deleting the account) need a sign-in this recent, in seconds.
+    recent_sign_in_seconds: int = Field(default=300, ge=60, le=3600)
 
     # Web addresses allowed to call the API from a browser. Empty means none.
     allowed_origins: list[str] = []
 
     @property
-    def jwt_issuer(self) -> str:
-        return f"{str(self.supabase_url).rstrip('/')}/auth/v1"
+    def token_issuer(self) -> str:
+        return f"https://securetoken.google.com/{self.firebase_project_id}"
 
     @property
-    def jwks_url(self) -> str:
-        return f"{self.jwt_issuer}/.well-known/jwks.json"
+    def token_audience(self) -> str:
+        return self.firebase_project_id
 
 
 @lru_cache

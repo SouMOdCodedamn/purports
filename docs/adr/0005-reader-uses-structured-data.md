@@ -1,6 +1,6 @@
 # 0005. The reader shows structured data; EPUB is for intake and downloads
 
-- Status: Accepted
+- Status: Accepted. Book text now lives in Firestore rather than Supabase ([0006](0006-firebase-replaces-supabase.md)).
 - Date: 2026-12-29
 - From: Plans/Book list and content import plan.md §11
 
