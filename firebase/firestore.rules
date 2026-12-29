@@ -232,7 +232,7 @@ service cloud.firestore {
       }
 
       match /highlights/{highlightId} {
-        allow read, delete: if isOwner(uid);
+        allow read, delete: if signedIn();
         allow create: if isOwner(uid) && isDocId(highlightId) && validHighlight(request.resource.data)
           && stampsOnCreate() && aliveOnCreate();
         allow update: if isOwner(uid) && validHighlight(request.resource.data)
